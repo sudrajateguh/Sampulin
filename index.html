@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="graphite" data-layout="studio" data-color-mode="device">
+<html lang="id" data-theme="graphite" data-layout="studio" data-color-mode="device" data-density="roomy">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Sampulin: Ganti Thumbnail/Cover Video & Musik Online di Browser, Tanpa Upload" />
 <meta name="twitter:description" content="Ganti thumbnail/cover video dan musik langsung di browser. Tanpa unggah, kualitas video dan suara tidak berubah. Video MP4 dan lagu MP3, M4A, FLAC: ubah gambar, judul, dan deskripsi, banyak file sekaligus, plus perintah FFmpeg." />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23D94E28'/%3E%3Cpath d='M9 12h14v9H9zM9 12l2-4h3l-2 4M14 12l2-4h3l-2 4' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cstyle%3E@media (prefers-color-scheme:dark){svg{stroke:%23fff}}%3C/style%3E%3Cpath d='M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z'/%3E%3Cpath d='m6.2 5.3 3.1 3.9'/%3E%3Cpath d='m12.4 3.4 3.1 4'/%3E%3Cpath d='M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -879,6 +879,24 @@ html[data-motion="off"] #musik, html[data-motion="off"].page-back-anim .board { 
 .mu-h:focus-visible::after { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
 .mu-wmsg { position: absolute; inset: 0; display: grid; place-items: center; padding: 8px 24px; text-align: center; font-size: 12px; color: var(--fg-3); pointer-events: none; }
 .mu-wmsg:empty { display: none; }
+.mu-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+.mu-tg { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mu-zl { min-width: 38px; text-align: center; font: 600 12px/1 var(--f-mono); color: var(--fg-2); }
+.mu-bpm { font: 700 12px/1 var(--f-mono); color: var(--fg); margin-left: 4px; }
+#mu-beatwrap.off { opacity: .6; }
+.mu-pan { position: relative; height: 12px; margin-inline: 9px; margin-top: -6px; background: var(--inset); border: var(--bw) var(--line-style) var(--line); border-radius: 999px; cursor: pointer; touch-action: none; }
+.mu-pan[hidden] { display: none; }
+.mu-panth { position: absolute; top: 0; bottom: 0; left: 0; min-width: 18px; background: var(--accent); opacity: .75; border-radius: 999px; cursor: grab; touch-action: none; }
+.mu-panth:active { cursor: grabbing; }
+.mu-marks-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mu-marks-row:not(:has(:not([hidden]))) { display: none; }
+.mu-marks[hidden], #mu-clearmarks[hidden] { display: none; }
+.mu-marks { display: flex; flex-wrap: wrap; gap: 6px; }
+.mu-mk { display: inline-flex; align-items: center; background: var(--inset); border: var(--bw) var(--line-style) var(--line); border-radius: var(--r-pill); overflow: hidden; }
+.mu-mk button { background: none; border: 0; padding: 5px 9px; font: 600 11.5px/1 var(--f-mono); color: var(--fg); cursor: pointer; }
+.mu-mk button:hover { background: var(--accent-soft); }
+.mu-mk .x { padding: 5px 8px 5px 5px; color: var(--fg-3); } .mu-mk .x .i { width: 11px; height: 11px; }
+.mu-mk::before { content: ''; width: 3px; align-self: stretch; background: var(--warn); }
 .mu-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
 .mu-play { width: 44px; height: 44px; min-height: 44px; padding: 0; justify-content: center; }
 .mu-play .i { width: 18px; height: 18px; }
@@ -1022,7 +1040,7 @@ html[data-page="musik"] #musik { max-width: 1120px; }
     { k: 'theme', g: 'tampilan', t: 'themes', def: 'graphite', label: 'Tema' },
     { k: 'mode', g: 'tampilan', t: 'seg', def: 'device', label: 'Mode warna', opts: opt(['light', 'Terang'], ['dark', 'Gelap'], ['device', 'Perangkat']) },
     { k: 'layout', g: 'tampilan', t: 'layouts', def: 'studio', label: 'Layout' },
-    { k: 'density', g: 'tampilan', t: 'seg', def: 'normal', label: 'Kerapatan', desc: 'Jarak antar-elemen dan isi panel.', opts: opt(['compact', 'Rapat'], ['normal', 'Normal'], ['roomy', 'Lega']) },
+    { k: 'density', g: 'tampilan', t: 'seg', def: 'roomy', label: 'Kerapatan', desc: 'Jarak antar-elemen dan isi panel.', opts: opt(['compact', 'Rapat'], ['normal', 'Normal'], ['roomy', 'Lega']) },
     { k: 'scale', g: 'tampilan', t: 'range', def: 100, min: 85, max: 130, step: 5, unit: '%', label: 'Ukuran tampilan', desc: 'Memperbesar atau memperkecil seluruh aplikasi.' },
     { k: 'corners', g: 'tampilan', t: 'seg', def: 'theme', label: 'Sudut', desc: 'Timpa bentuk sudut bawaan tema.', opts: opt(['theme', 'Ikuti tema'], ['sharp', 'Tajam'], ['round', 'Bulat']) },
     { k: 'contrast', g: 'tampilan', t: 'seg', def: 'normal', label: 'Kontras', desc: 'Garis dan teks sekunder dipertegas.', opts: opt(['normal', 'Normal'], ['high', 'Tinggi']) },
@@ -1219,9 +1237,10 @@ html[data-page="musik"] #musik { max-width: 1120px; }
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10.5 9-7.5 9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4a.8.8 0 0 0 1.2.7l11.6-7.2a.8.8 0 0 0 0-1.4L8.2 4.1A.8.8 0 0 0 7 4.8z" fill="currentColor"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1.2" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1.2" fill="currentColor"/></symbol>
-  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol>
   <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
   <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></symbol>
   <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
@@ -1469,6 +1488,23 @@ html[data-page="musik"] #musik { max-width: 1120px; }
             </div>
           </div>
           <section class="mu-player" id="mu-player" aria-label="Pemutar dan pemotong lagu">
+            <div class="mu-tools" role="toolbar" aria-label="Zoom, penanda, dan beat">
+              <div class="mu-tg" role="group" aria-label="Zoom">
+                <button type="button" class="btn sm icon" id="mu-zout" aria-label="Perkecil" title="Perkecil (−)"><svg class="i"><use href="#i-minus"/></svg></button>
+                <span class="mu-zl" id="mu-zlabel" aria-live="polite">1×</span>
+                <button type="button" class="btn sm icon" id="mu-zin" aria-label="Perbesar" title="Perbesar (+)"><svg class="i"><use href="#i-plus"/></svg></button>
+                <button type="button" class="btn sm" id="mu-zfit" title="Tampilkan seluruh lagu (0)"><span>Semua</span></button>
+                <button type="button" class="btn sm" id="mu-zsel" title="Perbesar ke bagian terpilih"><span>Ke potongan</span></button>
+              </div>
+              <div class="mu-tg" role="group" aria-label="Penanda dan snap">
+                <button type="button" class="btn sm" id="mu-addmark" title="Tambah penanda di posisi putar (M). Klik dua kali gelombang juga menambah."><svg class="i"><use href="#i-flag"/></svg><span>Tandai</span></button>
+                <label class="check"><input type="checkbox" id="mu-snap" checked /><span>Snap</span></label>
+              </div>
+              <div class="mu-tg" role="group" aria-label="Beat">
+                <label class="check" id="mu-beatwrap"><input type="checkbox" id="mu-beat" checked disabled /><span>Beat <b class="mu-bpm" id="mu-bpm"></b></span></label>
+                <button type="button" class="btn sm" id="mu-findbeat" title="Analisis ulang beat lagu ini"><span>Cari beat</span></button>
+              </div>
+            </div>
             <div class="mu-wave" id="mu-wave" tabindex="0" role="slider" aria-label="Posisi pemutaran" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
               <canvas id="mu-cv" aria-hidden="true"></canvas>
               <div class="mu-ph" id="mu-ph"></div>
@@ -1476,6 +1512,8 @@ html[data-page="musik"] #musik { max-width: 1120px; }
               <button type="button" class="mu-h e" id="mu-he" role="slider" aria-label="Akhir potongan"></button>
               <div class="mu-wmsg" id="mu-wmsg"></div>
             </div>
+            <div class="mu-pan" id="mu-pan" hidden aria-hidden="true"><div class="mu-panth" id="mu-panth"></div></div>
+            <div class="mu-marks-row"><div class="mu-marks" id="mu-marks" hidden aria-label="Daftar penanda"></div><button type="button" class="btn sm" id="mu-clearmarks" hidden>Hapus semua penanda</button></div>
             <div class="mu-ctl">
               <button type="button" class="btn primary icon mu-play" id="mu-play" aria-label="Putar"><svg class="i"><use href="#i-play"/></svg></button>
               <span class="mu-time" id="mu-time">0:00.0 / 0:00.0</span>
@@ -3059,34 +3097,112 @@ html[data-page="musik"] #musik { max-width: 1120px; }
   }
 
   /* ------------------------- Pemutar, gelombang & potong ------------------------- */
+  /* Deteksi beat: energi per hop → onset → cari tempo + fase yang paling cocok dengan jaring beat. */
+  function detectBeats(b) {
+    const sr = b.sampleRate, len = b.length, ch = Math.min(2, b.numberOfChannels); if (len < sr * 4) return null;
+    const hop = Math.max(256, Math.round(sr * 0.0116)), fps = sr / hop, F = Math.floor(len / hop); if (F < 200) return null;
+    const d = []; for (let c = 0; c < ch; c++) d.push(b.getChannelData(c)); const skip = Math.max(1, Math.floor(hop / 96));
+    const al = 1 - Math.exp(-2 * Math.PI * 150 / sr); // low-pass ±150 Hz: tempat kick/bass
+    const e = new Float32Array(F), h = new Float32Array(F), lo = new Float32Array(F); let mxE = 0, mxH = 0, mxL = 0; const ly = new Float64Array(ch);
+    for (let i = 0; i < F; i++) {
+      let s = 0, sh = 0, sl = 0, n = 0; const a = i * hop;
+      for (let k = a + 1; k < a + hop; k++) { for (let c = 0; c < ch; c++) { const x = d[c][k]; ly[c] += al * (x - ly[c]); if ((k - a) % skip === 0) { const dx = x - d[c][k - 1]; s += x * x; sh += dx * dx; sl += ly[c] * ly[c]; } } if ((k - a) % skip === 0) n++; }
+      const m = Math.max(1, n * ch); e[i] = Math.sqrt(s / m); h[i] = Math.sqrt(sh / m); lo[i] = Math.sqrt(sl / m); if (e[i] > mxE) mxE = e[i]; if (h[i] > mxH) mxH = h[i]; if (lo[i] > mxL) mxL = lo[i];
+    }
+    if (mxE < 1e-4) return null;
+    const nov = new Float32Array(F); let pe = Math.log(1 + 40 * e[0] / mxE), ph = Math.log(1 + 40 * h[0] / (mxH || 1)), pl = Math.log(1 + 40 * lo[0] / (mxL || 1));
+    for (let i = 0; i < F; i++) { const ce = Math.log(1 + 40 * e[i] / mxE), chh = Math.log(1 + 40 * h[i] / (mxH || 1)), cl = Math.log(1 + 40 * lo[i] / (mxL || 1)); nov[i] = Math.max(0, ce - pe) + .5 * Math.max(0, chh - ph) + 1.6 * Math.max(0, cl - pl); pe = ce; ph = chh; pl = cl; }
+    // buang tren lokal (rata-rata bergerak ±0,4 dtk) supaya hanya puncak yang menonjol
+    const w = Math.max(2, Math.round(fps * .4)), cs = new Float64Array(F + 1); for (let i = 0; i < F; i++) cs[i + 1] = cs[i] + nov[i];
+    const dn = new Float32Array(F); let tot = 0; for (let i = 0; i < F; i++) { const a = Math.max(0, i - w), z = Math.min(F, i + w + 1), m = (cs[z] - cs[a]) / (z - a); dn[i] = Math.max(0, nov[i] - m * 1.1); tot += dn[i]; }
+    const sm = new Float32Array(F); for (let i = 0; i < F; i++) sm[i] = .25 * (dn[i - 1] || 0) + .5 * dn[i] + .25 * (dn[i + 1] || 0);
+    const avg = tot / F; if (avg < 1e-4) return null;
+    const sorted = Float32Array.from(sm).sort(), thr = .3 * sorted[Math.floor(F * .98)];
+    let best = null, bestScore = -1, bi = -1; const C = [];
+    for (let bpm = 60, ci = 0; bpm <= 180.001; bpm += .25, ci++) {
+      const P = 60 / bpm * fps, prior = Math.exp(-.5 * Math.pow(Math.log2(bpm / 115) / .75, 2)); let sumO = 0, nO = 0, bo = 0, bs = -1;
+      for (let o = 0; o < P; o += 1) { let s = 0, cnt = 0; for (let t = o; t < F - 1; t += P) { s += sm[Math.round(t)]; cnt++; } s /= Math.max(1, cnt); sumO += s; nO++; if (s > bs) { bs = s; bo = o; } }
+      const score = bs * (.7 + .3 * prior), conf = bs / Math.max(1e-6, sumO / nO); C.push({ bpm, off: bo, P, conf, bs, strength: bs / avg });
+      if (score > bestScore) { bestScore = score; bi = ci; }
+    }
+    // koreksi oktaf: bila tempo 2× hampir sama kuatnya, itulah ketukan sebenarnya
+    while (bi >= 0) { const j = Math.round((C[bi].bpm * 2 - 60) / .25); if (j < C.length && C[j].bs >= .75 * C[bi].bs) bi = j; else break; }
+    best = bi >= 0 ? C[bi] : null; if (!best) return { none: true, conf: 0 };
+    // seberapa banyak titik jaring benar-benar bertepatan dengan onset kuat
+    let hit = 0, cnt = 0; for (let t = best.off; t < F - 2; t += best.P) { const i = Math.round(t); if (Math.max(sm[i - 1] || 0, sm[i], sm[i + 1]) >= thr) hit++; cnt++; }
+    best.hit = cnt ? hit / cnt : 0;
+    const p99 = sorted[Math.floor(F * .99)];
+    if (p99 < .6 || best.conf < 3 || best.strength < 2 || best.hit < .65) return { none: true, conf: best.conf, hit: best.hit };
+    const p = 60 / best.bpm, first = ((best.off + .5) / fps) % p; // +½ hop: onset ada di tengah frame
+    return { bpm: Math.round(best.bpm * 10) / 10, period: p, off: first, conf: best.conf, hit: best.hit };
+  }
+
   const Player = (function () {
     const au = new Audio(); au.preload = 'metadata';
-    const E = {}; let id = null, cv = null, url = '', V = null, tok = 0, dur = 0, peaks = null, buf = null, raf = 0, ac = null, an = null, spec = null, lv = new Array(28).fill(0), col = null, drag = null, ready = false, wasDec = false;
-    const MIN = 0.2, DEC_MAX = 150 * 1024 * 1024;
+    const E = {}; let id = null, cv = null, url = '', V = null, tok = 0, dur = 0, peaks = null, buf = null, raf = 0, ac = null, an = null, spec = null, lv = new Array(28).fill(0), col = null, drag = null, ready = false;
+    let va = 0, vb = 0, snapAt = null;
+    const MIN = 0.2, DEC_MAX = 150 * 1024 * 1024, ZMAX = 64;
     const q = (k, sel) => { E[k] = $(sel); return E[k]; };
-    const fmtT = (t) => { if (!isFinite(t) || t < 0) t = 0; t = Math.round(t * 10) / 10; const m = Math.floor(t / 60), sec = t - m * 60; return m + ':' + (sec < 10 ? '0' : '') + sec.toFixed(1); };
+    const fmtT = (t) => { if (!isFinite(t) || t < 0) t = 0; t = Math.round(t * 100) / 100; const m = Math.floor(t / 60), sec = t - m * 60; return m + ':' + (sec < 10 ? '0' : '') + sec.toFixed(2); };
     const parseT = (str) => { str = String(str).trim().replace(',', '.'); if (!str) return NaN; const parts = str.split(':'); if (parts.length > 3) return NaN; let t = 0; for (const x of parts) { if (!/^\d+(\.\d+)?$/.test(x.trim())) return NaN; t = t * 60 + parseFloat(x); } return t; };
     const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
     const active = () => !!(V && V.trim && dur && (V.trim.s > 0.05 || V.trim.e < dur - 0.05));
     const sel = () => (V && V.trim ? V.trim : { s: 0, e: dur });
+    const win = () => Math.max(1e-6, vb - va);
+    const zoomed = () => dur > 0 && win() < dur - 1e-3;
+    const beat = () => (V && V.beat && !V.beat.none && E.beat && E.beat.checked ? V.beat : null);
 
-    function colors() { const cs = getComputedStyle(document.documentElement); col = { acc: cs.getPropertyValue('--accent').trim() || '#444', mute: cs.getPropertyValue('--fg-3').trim() || '#888', fg: cs.getPropertyValue('--fg').trim() || '#111' }; }
+    function colors() { const cs = getComputedStyle(document.documentElement), g = (n, f) => cs.getPropertyValue(n).trim() || f; col = { acc: g('--accent', '#444'), mute: g('--fg-3', '#888'), fg: g('--fg', '#111'), mark: g('--warn', '#a16207') }; }
+
+    /* -- Jendela tampilan (zoom) -- */
+    function setView(a, b) {
+      if (!dur) { va = 0; vb = 0; return; }
+      let w = clamp(b - a, Math.min(dur, Math.max(.4, dur / ZMAX)), dur); a = clamp(a, 0, dur - w); va = a; vb = a + w;
+    }
+    function zoomAt(f, c) { if (!dur) return; const w = win(), frac = clamp((c - va) / w, 0, 1), nw = clamp(w / f, Math.min(dur, Math.max(.4, dur / ZMAX)), dur); setView(c - frac * nw, c - frac * nw + nw); ui(); }
+    const fit = () => { setView(0, dur); ui(); };
+    function zoomSel() { if (!dur) return; const S = sel(), pad = Math.max(.2, (S.e - S.s) * .08); setView(S.s - pad, S.e + pad); ui(); }
+    const xOf = (t) => (t - va) / win();
+    const timeAt = (clientX) => { const r = E.wave.getBoundingClientRect(); return va + clamp((clientX - r.left) / Math.max(1, r.width), 0, 1) * win(); };
+    const stepNow = () => { const w = win(); return w > 90 ? .1 : w > 12 ? .05 : .01; };
+    const rnd = (t) => { const s = stepNow(); return Math.round(t / s) * s; };
+
+    /* -- Snap: tarik ke penanda, beat, awal/akhir potongan, posisi putar, 0 & ujung lagu -- */
+    function snapT(t, skip) {
+      snapAt = null; if (!E.snap || !E.snap.checked || !dur) return t;
+      const r = E.wave.getBoundingClientRect(), thr = 9 / Math.max(1, r.width) * win(), c = [0, dur, au.currentTime || 0], S = sel();
+      if (skip !== 's') c.push(S.s); if (skip !== 'e') c.push(S.e); if (V && V.marks) V.marks.forEach((m) => c.push(m));
+      const B = beat(); if (B) { const k = Math.round((t - B.off) / B.period), tb = B.off + k * B.period; if (tb >= 0 && tb <= dur) c.push(tb); }
+      let best = null, bd = thr; for (const x of c) { const dd = Math.abs(x - t); if (dd <= bd) { bd = dd; best = x; } }
+      if (best !== null) { snapAt = best; return best; } return t;
+    }
 
     /* -- Gambar gelombang -- */
+    function niceStep(w, px) { const want = w / Math.max(1, px) * 80, S = [.05, .1, .2, .5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 1200]; for (const s of S) if (s >= want) return s; return 1800; }
     function draw() {
       if (!cv) return; const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
       const dpr = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
       const c = cv.getContext('2d'); if (!col) colors(); c.clearRect(0, 0, cv.width, cv.height);
-      const bw = 2 * dpr, gap = 1 * dpr, n = Math.max(1, Math.floor(cv.width / (bw + gap))), mid = cv.height / 2, S = sel(), t = au.currentTime || 0, d = dur || 1;
+      const bw = 2 * dpr, gap = 1 * dpr, n = Math.max(1, Math.floor(cv.width / (bw + gap))), mid = cv.height / 2, S = sel(), t = au.currentTime || 0, d = dur || 1, W = win() || d, P = peaks ? peaks.length : 0;
       for (let i = 0; i < n; i++) {
         let a;
-        if (peaks) { const p0 = Math.floor(i / n * peaks.length), p1 = Math.max(p0 + 1, Math.floor((i + 1) / n * peaks.length)); a = 0; for (let k = p0; k < p1 && k < peaks.length; k++) if (peaks[k] > a) a = peaks[k]; a = Math.pow(a, .85); }
+        const t0 = va + i / n * W, t1 = va + (i + 1) / n * W;
+        if (peaks) { const p0 = clamp(Math.floor(t0 / d * P), 0, P - 1), p1 = clamp(Math.max(p0 + 1, Math.ceil(t1 / d * P)), 1, P); a = 0; for (let k = p0; k < p1; k++) if (peaks[k] > a) a = peaks[k]; a = Math.pow(a, .85); }
         else a = .07 + .03 * Math.sin(i * .9);
-        const bh = Math.max(dpr * 2, a * cv.height * .9), x = i * (bw + gap), tm = (i + .5) / n * d, inSel = tm >= S.s && tm <= S.e;
-        c.globalAlpha = !peaks ? .25 : !inSel ? .22 : tm <= t ? 1 : .5; c.fillStyle = !peaks ? col.mute : !inSel ? col.mute : tm <= t ? col.acc : col.mute;
-        c.fillRect(x, mid - bh / 2, bw, bh);
+        const bh = Math.max(dpr * 2, a * cv.height * .86), x = i * (bw + gap), tm = (t0 + t1) / 2, inSel = tm >= S.s && tm <= S.e;
+        c.globalAlpha = !peaks ? .25 : !inSel ? .22 : tm <= t ? 1 : .5; c.fillStyle = !peaks || !inSel ? col.mute : tm <= t ? col.acc : col.mute;
+        c.fillRect(x, mid - bh / 2 + 5 * dpr, bw, bh);
       }
       c.globalAlpha = 1;
+      const px = (tt) => (tt - va) / W * cv.width;
+      // beat
+      const B = beat(); if (B && dur) { const sp = B.period / W * cv.width; if (sp > 5 * dpr) { c.fillStyle = col.fg; c.globalAlpha = .45; let k = Math.max(0, Math.ceil((va - B.off) / B.period)); for (let tb = B.off + k * B.period; tb <= vb; tb += B.period, k++) c.fillRect(Math.round(px(tb)) - dpr * .5, cv.height - 9 * dpr, dpr * (k % 4 === 0 ? 2 : 1), 9 * dpr); c.globalAlpha = 1; } }
+      // penggaris waktu
+      if (dur) { const st = niceStep(W, w); c.fillStyle = col.mute; c.font = (10 * dpr) + 'px ui-monospace, monospace'; c.textBaseline = 'top'; c.globalAlpha = .75; for (let tt = Math.ceil(va / st) * st; tt <= vb + 1e-6; tt += st) { const x = Math.round(px(tt)); c.fillRect(x, 0, dpr, 5 * dpr); const lab = st < 1 ? fmtT(tt).slice(0, -1) : fmtT(tt).replace(/\.00$/, ''); c.fillText(lab, x + 3 * dpr, 2 * dpr); } c.globalAlpha = 1; }
+      // penanda
+      if (V && V.marks) { c.fillStyle = col.mark; V.marks.forEach((m) => { if (m < va || m > vb) return; const x = Math.round(px(m)); c.globalAlpha = .9; c.fillRect(x - dpr * .5, 0, dpr * 1.5, cv.height); c.beginPath(); c.moveTo(x - 5 * dpr, 0); c.lineTo(x + 5 * dpr, 0); c.lineTo(x, 8 * dpr); c.closePath(); c.fill(); }); c.globalAlpha = 1; }
+      // indikator snap
+      if (snapAt !== null && snapAt >= va && snapAt <= vb) { c.strokeStyle = col.fg; c.lineWidth = dpr; c.setLineDash([3 * dpr, 3 * dpr]); const x = Math.round(px(snapAt)) + .5; c.beginPath(); c.moveTo(x, 0); c.lineTo(x, cv.height); c.stroke(); c.setLineDash([]); }
     }
     function drawSpec() {
       const s = E.spec; if (!s) return; const c = s.getContext('2d'), w = s.width, h = s.height; c.clearRect(0, 0, w, h); if (!col) colors();
@@ -3095,21 +3211,35 @@ html[data-page="musik"] #musik { max-width: 1120px; }
       c.globalAlpha = 1;
     }
     function place() {
-      if (!dur) { E.hs.style.left = '0%'; E.he.style.left = '100%'; E.ph.style.left = '0%'; return; }
-      const S = sel(); E.hs.style.left = (S.s / dur * 100) + '%'; E.he.style.left = (S.e / dur * 100) + '%'; E.ph.style.left = (clamp(au.currentTime || 0, 0, dur) / dur * 100) + '%';
+      const pos = (el, t) => { if (!dur) { el.style.left = '0%'; return; } const x = xOf(t); el.style.left = (x * 100) + '%'; el.style.visibility = x < -.002 || x > 1.002 ? 'hidden' : ''; };
+      const S = sel(); pos(E.hs, S.s); pos(E.he, S.e); pos(E.ph, clamp(au.currentTime || 0, 0, dur || 0));
+      if (!dur) return;
       E.hs.setAttribute('aria-valuemin', '0'); E.hs.setAttribute('aria-valuemax', String(dur)); E.hs.setAttribute('aria-valuenow', String(S.s)); E.hs.setAttribute('aria-valuetext', fmtT(S.s));
       E.he.setAttribute('aria-valuemin', '0'); E.he.setAttribute('aria-valuemax', String(dur)); E.he.setAttribute('aria-valuenow', String(S.e)); E.he.setAttribute('aria-valuetext', fmtT(S.e));
       E.wave.setAttribute('aria-valuemax', String(dur)); E.wave.setAttribute('aria-valuenow', String(au.currentTime || 0)); E.wave.setAttribute('aria-valuetext', fmtT(au.currentTime || 0));
+      const z = zoomed(); E.pan.hidden = !z; if (z) { E.panTh.style.left = (va / dur * 100) + '%'; E.panTh.style.width = (win() / dur * 100) + '%'; }
+      E.zlabel.textContent = (dur / win()).toFixed(dur / win() >= 10 ? 0 : 1).replace(/\.0$/, '') + '×';
+      E.zin.disabled = !V || win() <= Math.min(dur, Math.max(.4, dur / ZMAX)) + 1e-3; E.zout.disabled = !V || !z; E.zfit.disabled = !V || !z;
     }
     function fields() {
       const S = sel(); if (document.activeElement !== E.ts) E.ts.value = fmtT(S.s); if (document.activeElement !== E.te) E.te.value = fmtT(S.e);
       E.len.textContent = fmtT(S.e - S.s); E.time.textContent = fmtT(au.currentTime || 0) + ' / ' + fmtT(dur);
     }
+    function marks() {
+      const host = E.marks, list = (V && V.marks) || []; host.innerHTML = '';
+      list.forEach((m, i) => { const s = document.createElement('span'); s.className = 'mu-mk'; s.innerHTML = '<button type="button" data-seek="' + i + '" title="Pindah ke penanda ini">' + esc(fmtT(m)) + '</button><button type="button" class="x" data-rm="' + i + '" aria-label="Hapus penanda ' + esc(fmtT(m)) + '"><svg class="i"><use href="#i-x"/></svg></button>'; host.appendChild(s); });
+      host.hidden = !list.length; E.clearMarks.hidden = !list.length;
+    }
+    function beatUI() {
+      const b = V && V.beat; const has = !!(b && !b.none);
+      E.beat.disabled = !has; E.bpm.textContent = !V ? '' : !b ? (V.beatBusy ? 'mencari beat…' : '') : b.none ? 'beat tidak terdeteksi' : '≈ ' + b.bpm.toFixed(1).replace(/\.0$/, '') + ' BPM';
+      E.beatWrap.classList.toggle('off', !has);
+    }
     function note() {
       const out = E.out, ff = E.ff, fmt = V && V.fmt, on = active(), S = sel();
       out.hidden = !on; ff.hidden = !(on && fmt && fmt !== 'mp3');
       if (!V) { E.note.textContent = ''; return; }
-      if (!on) { E.note.textContent = 'Seret penanda di tepi gelombang untuk memotong bagian awal dan akhir lagu. Klik gelombang untuk pindah posisi putar.'; return; }
+      if (!on) { E.note.textContent = 'Seret penanda di tepi gelombang untuk memotong awal dan akhir. Aktifkan Snap agar penanda menempel ke beat, penanda (M), atau posisi putar. Ctrl + scroll untuk zoom.'; return; }
       const span = fmtT(S.s) + ' – ' + fmtT(S.e) + ' (' + fmtT(S.e - S.s) + ')';
       if (fmt === 'mp3') E.note.textContent = 'Potongan ' + span + ' ikut tersimpan saat menekan “Simpan file ini”. Suara dipotong per frame MP3 (±26 ms) tanpa encode ulang, jadi kualitasnya tetap.';
       else E.note.textContent = 'Potongan ' + span + '. Format ' + (FMT[fmt] ? FMT[fmt][0] : 'ini') + ' belum bisa dipotong tanpa encode ulang di browser: pakai perintah FFmpeg di bawah, atau simpan potongan sebagai WAV.';
@@ -3123,14 +3253,21 @@ html[data-page="musik"] #musik { max-width: 1120px; }
       if (fromUser) { V.dirty = true; if (V.status === 'done') V.status = 'ready'; renderList(); }
       ui();
     }
-    const timeAt = (clientX) => { const r = E.wave.getBoundingClientRect(); return clamp((clientX - r.left) / Math.max(1, r.width), 0, 1) * dur; };
-    const snap = (t) => Math.round(t * 10) / 10;
+
+    /* -- Penanda (mark) -- */
+    function addMark(t) {
+      if (!V || !dur) return; t = Math.round(clamp(t, 0, dur) * 100) / 100; V.marks = V.marks || [];
+      if (V.marks.some((m) => Math.abs(m - t) < .03)) { toast('Penanda sudah ada', fmtT(t), 'info'); return; }
+      V.marks.push(t); V.marks.sort((a, b) => a - b); marks(); draw();
+    }
+    function rmMark(i) { if (!V || !V.marks) return; V.marks.splice(i, 1); marks(); draw(); }
 
     /* -- Putar -- */
     function loop() { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
     function tick() {
       const playing = !au.paused && !au.ended;
       if (playing && active() && E.only.checked) { const S = sel(); if (au.currentTime >= S.e - 0.01) { au.pause(); au.currentTime = S.s; setPlayIcon(false); } else if (au.currentTime < S.s - 0.08) au.currentTime = S.s; }
+      if (playing && zoomed() && !drag) { const t = au.currentTime, w = win(); if (t > vb - w * .04 || t < va) setView(t - w * .12, t - w * .12 + w); }
       if (an && playing) { an.getByteFrequencyData(spec); const bins = spec.length, n = lv.length; for (let i = 0; i < n; i++) { const a = Math.floor(Math.pow(i / n, 1.7) * bins * .75), b = Math.max(a + 1, Math.floor(Math.pow((i + 1) / n, 1.7) * bins * .75)); let m = 0; for (let k = a; k < b; k++) if (spec[k] > m) m = spec[k]; lv[i] = Math.max(m / 255, lv[i] * .82); } }
       else if (playing) { const base = .25 + .3 * Math.random(); for (let i = 0; i < lv.length; i++) lv[i] = Math.max(base * (1 - i / lv.length), lv[i] * .85); }
       else for (let i = 0; i < lv.length; i++) lv[i] *= .8;
@@ -3152,28 +3289,34 @@ html[data-page="musik"] #musik { max-width: 1120px; }
     }
     function seek(t) { if (!dur) return; au.currentTime = clamp(t, 0, dur); place(); fields(); draw(); }
 
-    /* -- Dekode untuk gelombang -- */
+    /* -- Dekode: gelombang + beat -- */
+    function analyse(v, b) { try { v.beat = detectBeats(b) || { none: true }; } catch (e) { v.beat = { none: true }; } v.beatBusy = false; }
     async function decode(v, my) {
-      if (!v.file || v.file.size > DEC_MAX) { if (my === tok) { E.msg.textContent = 'Gelombang tidak dibuat untuk file sebesar ini. Putar dan potong tetap bisa memakai penanda.'; } return; }
-      E.msg.textContent = 'Membuat gelombang suara…';
+      if (!v.file || v.file.size > DEC_MAX) { if (my === tok) { E.msg.textContent = 'Gelombang tidak dibuat untuk file sebesar ini. Putar dan potong tetap bisa memakai penanda.'; v.beat = { none: true }; beatUI(); } return; }
+      E.msg.textContent = 'Membuat gelombang suara…'; v.beatBusy = true; beatUI();
       try {
         const ab = await v.file.arrayBuffer(); const ctx = new (window.AudioContext || window.webkitAudioContext)(); let b;
         try { b = await ctx.decodeAudioData(ab); } finally { try { ctx.close(); } catch (e) { /* ignore */ } }
-        const N = 2400, ch = b.numberOfChannels, len = b.length, out = new Float32Array(N), step = len / N; let mx = 0;
+        const N = 16000, ch = b.numberOfChannels, len = b.length, out = new Float32Array(N), step = len / N; let mx = 0;
         const data = []; for (let c = 0; c < ch; c++) data.push(b.getChannelData(c));
-        for (let i = 0; i < N; i++) { const a = Math.floor(i * step), z = Math.min(len, Math.max(a + 1, Math.floor((i + 1) * step))), skip = Math.max(1, Math.floor((z - a) / 64)); let m = 0; for (let c = 0; c < ch; c++) { const d = data[c]; for (let k = a; k < z; k += skip) { const x = d[k] < 0 ? -d[k] : d[k]; if (x > m) m = x; } } out[i] = m; if (m > mx) mx = m; }
+        for (let i = 0; i < N; i++) { const a = Math.floor(i * step), z = Math.min(len, Math.max(a + 1, Math.floor((i + 1) * step))), skip = Math.max(1, Math.floor((z - a) / 48)); let m = 0; for (let c = 0; c < ch; c++) { const d = data[c]; for (let k = a; k < z; k += skip) { const x = d[k] < 0 ? -d[k] : d[k]; if (x > m) m = x; } } out[i] = m; if (m > mx) mx = m; }
         if (mx > 0) for (let i = 0; i < N; i++) out[i] /= mx;
-        v.peaks = out; v.dur = b.duration;
+        v.peaks = out; v.dur = b.duration; analyse(v, b);
         if (my !== tok) return;
         peaks = out; buf = b; E.msg.textContent = '';
-        const old = dur; dur = b.duration;
+        const old = dur; dur = b.duration; if (Math.abs(old - dur) > .01 || !vb) { const z = old && vb ? (vb - va) / old : 1; setView(va, va + z * dur); }
         if (!v.trim) v.trim = { s: 0, e: dur }; else { if (v.trim.e >= old - 0.3) v.trim.e = dur; v.trim.e = Math.min(v.trim.e, dur); v.trim.s = Math.min(v.trim.s, Math.max(0, dur - MIN)); }
-        ui();
-      } catch (e) { if (my === tok) { peaks = null; E.msg.textContent = 'Gelombang tidak bisa dibuat untuk file ini. Putar dan potong tetap bisa memakai penanda.'; draw(); } }
+        beatUI(); ui();
+      } catch (e) { v.beatBusy = false; v.beat = { none: true }; if (my === tok) { peaks = null; E.msg.textContent = 'Gelombang tidak bisa dibuat untuk file ini. Putar dan potong tetap bisa memakai penanda.'; beatUI(); draw(); } }
     }
     async function getBuf() {
       if (buf) return buf; const ctx = new (window.AudioContext || window.webkitAudioContext)();
       try { return await ctx.decodeAudioData(await V.file.arrayBuffer()); } finally { try { ctx.close(); } catch (e) { /* ignore */ } }
+    }
+    async function findBeat() {
+      if (!V) return; const v = V, my = tok; E.findBeat.disabled = true; v.beatBusy = true; beatUI();
+      try { const b = await getBuf(); await new Promise((r) => setTimeout(r, 20)); analyse(v, b); } catch (e) { v.beat = { none: true }; v.beatBusy = false; }
+      if (my === tok) { E.findBeat.disabled = false; if (v.beat && !v.beat.none) E.beat.checked = true; beatUI(); draw(); toast(v.beat && !v.beat.none ? 'Beat ditemukan' : 'Beat tidak terdeteksi', v.beat && !v.beat.none ? '≈ ' + v.beat.bpm + ' BPM · jaring beat tampil di gelombang dan bisa dipakai Snap.' : 'Lagu ini tidak punya ketukan yang cukup jelas.', v.beat && !v.beat.none ? 'success' : 'info'); }
     }
     function wavOf(b, s, e) {
       const sr = b.sampleRate, ch = Math.min(2, b.numberOfChannels), i0 = Math.max(0, Math.floor(s * sr)), i1 = Math.min(b.length, Math.floor(e * sr)), n = Math.max(0, i1 - i0);
@@ -3191,19 +3334,21 @@ html[data-page="musik"] #musik { max-width: 1120px; }
     }
 
     /* -- Sinkron dengan file terpilih -- */
-    function enable(on) { E.player.classList.toggle('idle', !on); ['play', 'ts', 'te', 'markS', 'markE', 'reset', 'vol', 'only', 'wav'].forEach((k) => { E[k].disabled = !on; }); E.hs.hidden = !on; E.he.hidden = !on; E.ph.hidden = !on; E.wave.tabIndex = on ? 0 : -1; }
+    const CTRL = ['play', 'ts', 'te', 'markS', 'markE', 'reset', 'vol', 'only', 'wav', 'zin', 'zout', 'zfit', 'zsel', 'snap', 'addMark', 'findBeat'];
+    function enable(on) { E.player.classList.toggle('idle', !on); CTRL.forEach((k) => { E[k].disabled = !on; }); E.hs.hidden = !on; E.he.hidden = !on; E.ph.hidden = !on; E.wave.tabIndex = on ? 0 : -1; }
     function sync(v) {
       if (!E.player) return;
-      if (!v) { au.pause(); id = null; V = null; tok++; peaks = null; buf = null; dur = 0; ready = false; if (url) { au.removeAttribute('src'); au.load(); URL.revokeObjectURL(url); url = ''; } enable(false); E.msg.textContent = 'Tambahkan file musik untuk melihat gelombang suara.'; setPlayIcon(false); E.out.hidden = true; E.note.textContent = ''; E.ts.value = E.te.value = '0:00.0'; E.len.textContent = '0:00.0'; E.time.textContent = '0:00.0 / 0:00.0'; lv.fill(0); drawSpec(); place(); draw(); return; }
+      if (!v) { au.pause(); id = null; V = null; tok++; peaks = null; buf = null; dur = 0; va = vb = 0; ready = false; if (url) { au.removeAttribute('src'); au.load(); URL.revokeObjectURL(url); url = ''; } enable(false); E.msg.textContent = 'Tambahkan file musik untuk melihat gelombang suara.'; setPlayIcon(false); E.out.hidden = true; E.note.textContent = ''; E.ts.value = E.te.value = '0:00.00'; E.len.textContent = '0:00.00'; E.time.textContent = '0:00.00 / 0:00.00'; E.pan.hidden = true; E.zlabel.textContent = '1×'; marks(); beatUI(); lv.fill(0); drawSpec(); place(); draw(); return; }
       if (v.id === id) { V = v; note(); return; }
-      au.pause(); id = v.id; V = v; const my = ++tok; peaks = v.peaks || null; buf = null; dur = v.dur || 0; ready = false; lv.fill(0); drawSpec();
+      au.pause(); id = v.id; V = v; const my = ++tok; peaks = v.peaks || null; buf = null; dur = v.dur || 0; ready = false; lv.fill(0); drawSpec(); snapAt = null; v.marks = v.marks || [];
+      setView(0, dur);
       if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(v.file); au.src = url; au.load(); setPlayIcon(false);
       enable(true); E.msg.textContent = peaks ? '' : 'Membuat gelombang suara…';
       if (dur && !v.trim) v.trim = { s: 0, e: dur };
-      ui();
-      if (!peaks) decode(v, my);
+      marks(); beatUI(); ui();
+      if (!peaks) decode(v, my); else if (!v.beat) { /* peaks sudah ada tapi beat belum: biarkan tombol "Cari beat" */ }
     }
-    au.addEventListener('loadedmetadata', () => { if (!V) return; ready = true; if (!dur && isFinite(au.duration) && au.duration > 0) { dur = au.duration; V.dur = dur; if (!V.trim) V.trim = { s: 0, e: dur }; } ui(); });
+    au.addEventListener('loadedmetadata', () => { if (!V) return; ready = true; if (!dur && isFinite(au.duration) && au.duration > 0) { dur = au.duration; V.dur = dur; setView(0, dur); if (!V.trim) V.trim = { s: 0, e: dur }; } ui(); });
     au.addEventListener('error', () => { if (!V) return; ready = false; E.msg.textContent = 'Browser tidak bisa memutar file ini.'; });
     au.addEventListener('play', () => { setPlayIcon(true); loop(); });
     au.addEventListener('pause', () => { setPlayIcon(false); loop(); });
@@ -3213,31 +3358,55 @@ html[data-page="musik"] #musik { max-width: 1120px; }
     function init() {
       q('player', '#mu-player'); if (!E.player) return; q('wave', '#mu-wave'); q('cv', '#mu-cv'); q('ph', '#mu-ph'); q('hs', '#mu-hs'); q('he', '#mu-he'); q('msg', '#mu-wmsg'); q('play', '#mu-play'); q('time', '#mu-time'); q('spec', '#mu-spec'); q('vol', '#mu-vol'); q('only', '#mu-only');
       q('ts', '#mu-ts'); q('te', '#mu-te'); q('markS', '#mu-mark-s'); q('markE', '#mu-mark-e'); q('len', '#mu-len'); q('reset', '#mu-trim-reset'); q('note', '#mu-trim-note'); q('out', '#mu-trim-out'); q('ff', '#mu-trim-ff'); q('cmd', '#mu-trim-cmd'); q('copy', '#mu-trim-copy'); q('wav', '#mu-wav');
+      q('zin', '#mu-zin'); q('zout', '#mu-zout'); q('zfit', '#mu-zfit'); q('zsel', '#mu-zsel'); q('zlabel', '#mu-zlabel'); q('snap', '#mu-snap'); q('addMark', '#mu-addmark'); q('clearMarks', '#mu-clearmarks'); q('marks', '#mu-marks'); q('beat', '#mu-beat'); q('beatWrap', '#mu-beatwrap'); q('bpm', '#mu-bpm'); q('findBeat', '#mu-findbeat'); q('pan', '#mu-pan'); q('panTh', '#mu-panth');
       cv = E.cv; E.play.addEventListener('click', toggle);
       E.vol.addEventListener('input', () => { au.volume = parseFloat(E.vol.value); });
       E.only.addEventListener('change', () => { if (E.only.checked && active() && (au.currentTime < sel().s || au.currentTime > sel().e)) seek(sel().s); });
-      // klik / seret di gelombang = pindah posisi
-      E.wave.addEventListener('pointerdown', (e) => { if (!V || !dur || e.target.closest('.mu-h')) return; e.preventDefault(); drag = { k: 'seek' }; E.wave.setPointerCapture(e.pointerId); seek(timeAt(e.clientX)); E.wave.focus({ preventScroll: true }); });
-      E.wave.addEventListener('pointermove', (e) => { if (drag && drag.k === 'seek') seek(timeAt(e.clientX)); });
-      const end = (e) => { if (drag && drag.k === 'seek') { drag = null; try { E.wave.releasePointerCapture(e.pointerId); } catch (x) { /* ignore */ } } };
+      E.beat.addEventListener('change', () => { draw(); });
+      // zoom
+      E.zin.addEventListener('click', () => zoomAt(2, clamp(au.currentTime || 0, va, vb)));
+      E.zout.addEventListener('click', () => zoomAt(.5, clamp(au.currentTime || 0, va, vb)));
+      E.zfit.addEventListener('click', fit); E.zsel.addEventListener('click', zoomSel);
+      E.wave.addEventListener('wheel', (e) => {
+        if (!V || !dur) return;
+        if (e.ctrlKey || e.metaKey) { e.preventDefault(); zoomAt(Math.exp(-e.deltaY * .0025), timeAt(e.clientX)); }
+        else if (zoomed() && (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY))) { e.preventDefault(); const dx = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) / Math.max(1, E.wave.clientWidth) * win(); setView(va + dx, vb + dx); ui(); }
+      }, { passive: false });
+      // pan (minimap)
+      E.panTh.addEventListener('pointerdown', (e) => { if (!dur) return; e.preventDefault(); e.stopPropagation(); drag = { k: 'pan', x: e.clientX, a: va }; E.panTh.setPointerCapture(e.pointerId); });
+      E.panTh.addEventListener('pointermove', (e) => { if (!drag || drag.k !== 'pan') return; const dt = (e.clientX - drag.x) / Math.max(1, E.pan.clientWidth) * dur; setView(drag.a + dt, drag.a + dt + win()); ui(); });
+      const pend = (e) => { if (drag && drag.k === 'pan') { drag = null; try { E.panTh.releasePointerCapture(e.pointerId); } catch (x) { /* ignore */ } } };
+      E.panTh.addEventListener('pointerup', pend); E.panTh.addEventListener('pointercancel', pend);
+      E.pan.addEventListener('pointerdown', (e) => { if (e.target === E.panTh || !dur) return; const r = E.pan.getBoundingClientRect(), c = (e.clientX - r.left) / r.width * dur; setView(c - win() / 2, c + win() / 2); ui(); });
+      // klik / seret di gelombang = pindah posisi (dengan snap)
+      E.wave.addEventListener('pointerdown', (e) => { if (!V || !dur || e.target.closest('.mu-h')) return; e.preventDefault(); drag = { k: 'seek' }; E.wave.setPointerCapture(e.pointerId); seek(snapT(timeAt(e.clientX))); E.wave.focus({ preventScroll: true }); });
+      E.wave.addEventListener('pointermove', (e) => { if (drag && drag.k === 'seek') seek(snapT(timeAt(e.clientX))); });
+      const end = (e) => { if (drag && drag.k === 'seek') { drag = null; snapAt = null; try { E.wave.releasePointerCapture(e.pointerId); } catch (x) { /* ignore */ } draw(); } };
       E.wave.addEventListener('pointerup', end); E.wave.addEventListener('pointercancel', end);
+      E.wave.addEventListener('dblclick', (e) => { if (!V || !dur || e.target.closest('.mu-h')) return; addMark(snapT(timeAt(e.clientX))); snapAt = null; draw(); });
       // penanda potong
       [['s', E.hs], ['e', E.he]].forEach(([k, h]) => {
         h.addEventListener('pointerdown', (e) => { if (!V || !dur) return; e.preventDefault(); e.stopPropagation(); drag = { k }; h.setPointerCapture(e.pointerId); h.focus({ preventScroll: true }); });
-        h.addEventListener('pointermove', (e) => { if (!drag || drag.k !== k) return; const t = snap(timeAt(e.clientX)), S = sel(); if (k === 's') setTrim(Math.min(t, S.e - MIN), S.e, true); else setTrim(S.s, Math.max(t, S.s + MIN), true); });
-        const up = (e) => { if (drag && drag.k === k) { drag = null; try { h.releasePointerCapture(e.pointerId); } catch (x) { /* ignore */ } } };
+        h.addEventListener('pointermove', (e) => { if (!drag || drag.k !== k) return; const r = snapT(timeAt(e.clientX), k), t = snapAt !== null ? r : rnd(r), S = sel(); if (k === 's') setTrim(Math.min(t, S.e - MIN), S.e, true); else setTrim(S.s, Math.max(t, S.s + MIN), true); });
+        const up = (e) => { if (drag && drag.k === k) { drag = null; snapAt = null; try { h.releasePointerCapture(e.pointerId); } catch (x) { /* ignore */ } draw(); } };
         h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
         h.addEventListener('keydown', (e) => { if (!V || !dur) return; const d = (e.shiftKey ? 1 : .1) * (e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : 0); if (!d) return; e.preventDefault(); e.stopPropagation(); const S = sel(); if (k === 's') setTrim(Math.min(S.s + d, S.e - MIN), S.e, true); else setTrim(S.s, Math.max(S.e + d, S.s + MIN), true); });
       });
       E.wave.addEventListener('keydown', (e) => {
         if (!V || !dur) return; const k = e.key;
         if (k === ' ' || k === 'Enter') { e.preventDefault(); toggle(); } else if (k === 'ArrowLeft') { e.preventDefault(); seek((au.currentTime || 0) - (e.shiftKey ? 15 : 5)); } else if (k === 'ArrowRight') { e.preventDefault(); seek((au.currentTime || 0) + (e.shiftKey ? 15 : 5)); }
+        else if (k === 'm' || k === 'M') { e.preventDefault(); addMark(au.currentTime || 0); } else if (k === '+' || k === '=') { e.preventDefault(); zoomAt(2, clamp(au.currentTime || 0, va, vb)); } else if (k === '-' || k === '_') { e.preventDefault(); zoomAt(.5, clamp(au.currentTime || 0, va, vb)); } else if (k === '0') { e.preventDefault(); fit(); }
       });
+      // penanda (mark)
+      E.addMark.addEventListener('click', () => addMark(au.currentTime || 0));
+      E.clearMarks.addEventListener('click', () => { if (V) { V.marks = []; marks(); draw(); } });
+      E.marks.addEventListener('click', (e) => { const sk = e.target.closest('[data-seek]'), rm = e.target.closest('[data-rm]'); if (sk && V) { const t = V.marks[+sk.dataset.seek]; seek(t); if (t < va || t > vb) { const w = win(); setView(t - w / 2, t + w / 2); ui(); } } else if (rm) rmMark(+rm.dataset.rm); });
+      E.findBeat.addEventListener('click', findBeat);
       // kolom waktu
       const commit = (which) => () => { if (!V || !dur) return; const el = which === 's' ? E.ts : E.te, t = parseT(el.value), S = sel(); if (!isFinite(t)) { fields(); return; } if (which === 's') setTrim(Math.min(t, S.e - MIN), S.e, true); else setTrim(S.s, Math.max(t, S.s + MIN), true); fields(); };
       [['s', E.ts], ['e', E.te]].forEach(([k, el]) => { el.addEventListener('change', commit(k)); el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); commit(k)(); el.blur(); } }); });
-      E.markS.addEventListener('click', () => { if (!V || !dur) return; const S = sel(); setTrim(Math.min(snap(au.currentTime || 0), S.e - MIN), S.e, true); });
-      E.markE.addEventListener('click', () => { if (!V || !dur) return; const S = sel(), t = snap(au.currentTime || 0); setTrim(S.s, Math.max(t > S.s + MIN ? t : dur, S.s + MIN), true); });
+      E.markS.addEventListener('click', () => { if (!V || !dur) return; const S = sel(); setTrim(Math.min(au.currentTime || 0, S.e - MIN), S.e, true); });
+      E.markE.addEventListener('click', () => { if (!V || !dur) return; const S = sel(), t = au.currentTime || 0; setTrim(S.s, Math.max(t > S.s + MIN ? t : dur, S.s + MIN), true); });
       E.reset.addEventListener('click', () => { if (!V || !dur) return; setTrim(0, dur, true); V.trim = { s: 0, e: dur }; ui(); });
       E.wav.addEventListener('click', saveWav);
       E.copy.addEventListener('click', () => { const t = E.cmd.textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Perintah disalin', 'Tempel di Terminal atau PowerShell.', 'success'), () => toast('Tidak bisa menyalin', 'Pilih teksnya lalu salin manual.', 'error')); });
@@ -3247,8 +3416,9 @@ html[data-page="musik"] #musik { max-width: 1120px; }
       addEventListener('hashchange', () => { if (document.documentElement.dataset.page !== 'musik' && !au.paused) au.pause(); });
       colors(); sync(null);
     }
-    return { init, sync, active, sel, fmtT };
+    return { init, sync, active, sel, fmtT, _dbg: { detectBeats } };
   })();
+
   function render() { renderList(); renderEditor(); }
 
   /* ------------------------------- Cover baru ------------------------------- */
