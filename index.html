@@ -867,6 +867,36 @@ html.page-back-anim .board { animation: pageInRight calc(.45s * var(--mo, 1)) cu
 html[data-page="musik"], html.page-back-anim { overflow-x: clip; }
 html[data-motion="off"] #musik, html[data-motion="off"].page-back-anim .board { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { html[data-page="musik"] #musik, html.page-back-anim .board { animation: none; } }
+/* ---- Pemutar & pemotong ---- */
+.mu-player { display: grid; gap: 14px; padding-bottom: 22px; margin-bottom: 22px; border-bottom: var(--bw) var(--line-style) var(--line); }
+.mu-wave { position: relative; height: 112px; margin-inline: 9px; background: var(--inset); border: var(--bw) var(--line-style) var(--line); border-radius: var(--r-card); touch-action: none; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.mu-wave:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.mu-wave canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border-radius: inherit; }
+.mu-ph { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; margin-left: -1px; background: var(--fg); pointer-events: none; box-shadow: 0 0 0 1px var(--bg); }
+.mu-h { position: absolute; top: -1px; bottom: -1px; left: 0; width: 18px; margin-left: -9px; padding: 0; border: 0; background: transparent; cursor: ew-resize; z-index: 2; touch-action: none; }
+.mu-h::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; margin-left: -1.5px; background: var(--accent); }
+.mu-h::after { content: ''; position: absolute; top: 50%; left: 50%; width: 12px; height: 30px; transform: translate(-50%, -50%); background: var(--accent); border-radius: 999px; box-shadow: 0 0 0 2px var(--bg); background-image: linear-gradient(90deg, transparent 4px, var(--accent-fg) 4px, var(--accent-fg) 5px, transparent 5px, transparent 7px, var(--accent-fg) 7px, var(--accent-fg) 8px, transparent 8px); background-size: 100% 14px; background-repeat: no-repeat; background-position: 0 center; }
+.mu-h:focus-visible::after { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+.mu-wmsg { position: absolute; inset: 0; display: grid; place-items: center; padding: 8px 24px; text-align: center; font-size: 12px; color: var(--fg-3); pointer-events: none; }
+.mu-wmsg:empty { display: none; }
+.mu-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.mu-play { width: 44px; height: 44px; min-height: 44px; padding: 0; justify-content: center; }
+.mu-play .i { width: 18px; height: 18px; }
+.mu-time { font: 600 12.5px/1 var(--f-mono); color: var(--fg); min-width: 128px; }
+.mu-spec { width: 112px; height: 30px; flex: none; }
+.mu-vol { display: inline-flex; align-items: center; gap: 8px; }
+.mu-vol input { width: 92px; accent-color: var(--accent); }
+.mu-only { margin-left: auto; }
+.mu-trim { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; }
+.mu-trim .field { width: 118px; }
+.mu-trim .input.mono { font-family: var(--f-mono); }
+.mu-len { display: grid; gap: 4px; min-width: 96px; } .mu-len b { font: 700 13px/1.2 var(--f-mono); }
+.mu-trim-out { display: grid; gap: 12px; }
+.mu-trim-out[hidden], .mu-trim-ff[hidden] { display: none !important; }
+.mu-trim-ff { display: grid; gap: 10px; }
+.mu-player.idle { opacity: .62; }
+.mu-player.idle .mu-wave { cursor: not-allowed; }
+@media (max-width: 560px) { .mu-only { margin-left: 0; } .mu-wave { height: 96px; } }
 /* ---- Halaman Musik ---- */
 .mu-edit.idle .mu-art, .mu-edit.idle .mu-fields { opacity: .62; }
 .mu-edit.idle .input:disabled { cursor: not-allowed; }
@@ -1189,6 +1219,9 @@ html[data-page="musik"] #musik { max-width: 1120px; }
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10.5 9-7.5 9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4a.8.8 0 0 0 1.2.7l11.6-7.2a.8.8 0 0 0 0-1.4L8.2 4.1A.8.8 0 0 0 7 4.8z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1.2" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol>
   <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
   <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></symbol>
   <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
@@ -1435,6 +1468,38 @@ html[data-page="musik"] #musik { max-width: 1120px; }
               <p class="tiny muted" id="mu-note"></p>
             </div>
           </div>
+          <section class="mu-player" id="mu-player" aria-label="Pemutar dan pemotong lagu">
+            <div class="mu-wave" id="mu-wave" tabindex="0" role="slider" aria-label="Posisi pemutaran" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+              <canvas id="mu-cv" aria-hidden="true"></canvas>
+              <div class="mu-ph" id="mu-ph"></div>
+              <button type="button" class="mu-h s" id="mu-hs" role="slider" aria-label="Awal potongan"></button>
+              <button type="button" class="mu-h e" id="mu-he" role="slider" aria-label="Akhir potongan"></button>
+              <div class="mu-wmsg" id="mu-wmsg"></div>
+            </div>
+            <div class="mu-ctl">
+              <button type="button" class="btn primary icon mu-play" id="mu-play" aria-label="Putar"><svg class="i"><use href="#i-play"/></svg></button>
+              <span class="mu-time" id="mu-time">0:00.0 / 0:00.0</span>
+              <canvas class="mu-spec" id="mu-spec" width="112" height="30" aria-hidden="true"></canvas>
+              <label class="mu-vol"><span class="tiny muted">Volume</span><input type="range" id="mu-vol" min="0" max="1" step="0.01" value="1" aria-label="Volume" /></label>
+              <label class="check mu-only"><input type="checkbox" id="mu-only" checked /><span>Putar hanya bagian terpilih</span></label>
+            </div>
+            <div class="mu-trim">
+              <div class="field"><label class="lbl" for="mu-ts">Awal</label><input class="input mono" id="mu-ts" type="text" inputmode="decimal" value="0:00.0" /></div>
+              <button type="button" class="btn sm" id="mu-mark-s" title="Jadikan posisi putar saat ini sebagai awal potongan"><svg class="i"><use href="#i-scissors"/></svg><span>Awal di sini</span></button>
+              <div class="field"><label class="lbl" for="mu-te">Akhir</label><input class="input mono" id="mu-te" type="text" inputmode="decimal" value="0:00.0" /></div>
+              <button type="button" class="btn sm" id="mu-mark-e" title="Jadikan posisi putar saat ini sebagai akhir potongan"><svg class="i"><use href="#i-scissors"/></svg><span>Akhir di sini</span></button>
+              <span class="mu-len"><span class="tiny muted">Durasi potongan</span><b id="mu-len">0:00.0</b></span>
+              <button type="button" class="btn sm" id="mu-trim-reset"><svg class="i"><use href="#i-reset"/></svg><span>Reset potongan</span></button>
+            </div>
+            <p class="tiny muted" id="mu-trim-note"></p>
+            <div class="mu-trim-out" id="mu-trim-out" hidden>
+              <div class="row wrap g8"><button type="button" class="btn sm" id="mu-wav"><svg class="i"><use href="#i-download"/></svg><span>Simpan potongan sebagai WAV</span></button></div>
+              <div class="mu-trim-ff" id="mu-trim-ff" hidden>
+                <p class="small"><b>Potong tanpa encode ulang butuh <button type="button" class="term" data-t="ffmpeg">FFmpeg</button> untuk format ini.</b> Salin perintah berikut:</p>
+                <div class="code"><header><span class="eyebrow" style="color:inherit;opacity:.7">zsh / bash / cmd · potong 1 file</span><button id="mu-trim-copy" class="btn sm" type="button"><svg class="i"><use href="#i-copy"/></svg><span>Salin</span></button></header><pre id="mu-trim-cmd"></pre></div>
+              </div>
+            </div>
+          </section>
           <form class="mu-fields" id="mu-form" autocomplete="off" onsubmit="return false">
             <div class="field span2"><label class="lbl" for="mu-title">Judul</label><input class="input" id="mu-title" data-f="title" type="text" /></div>
             <div class="field"><label class="lbl" for="mu-artist">Artis</label><input class="input" id="mu-artist" data-f="artist" type="text" /></div>
@@ -2971,9 +3036,9 @@ html[data-page="musik"] #musik { max-width: 1120px; }
       $$('#mu-form [data-f]').forEach((el) => { el.value = ''; el.disabled = true; });
       $('#mu-img').hidden = true; $('#mu-noart').hidden = false; $('#mu-noart').textContent = 'Belum ada cover';
       ['#mu-cover-pick', '#mu-cover-del'].forEach((q) => { $(q).disabled = true; }); $('#mu-cover-undo').hidden = true;
-      $('#mu-ff').hidden = true; $('#mu-actions').hidden = true; return;
+      $('#mu-ff').hidden = true; $('#mu-actions').hidden = true; Player.sync(null); return;
     }
-    $('#mu-actions').hidden = false;
+    $('#mu-actions').hidden = false; Player.sync(v);
     $('#mu-fn').textContent = v.name;
     const fm = FMT[v.fmt], chips = [];
     chips.push('<span class="chip acc">' + esc(fm ? fm[0] : v.fmt ? v.fmt.toUpperCase() : 'Tidak dikenal') + '</span>'); chips.push('<span class="chip">' + bytes(v.size) + '</span>');
@@ -2992,6 +3057,198 @@ html[data-page="musik"] #musik { max-width: 1120px; }
     if (!ff.hidden) $('#mu-ff-out').textContent = A.ffmpegCmd(v.name, outName(v), v.tags);
     $('#mu-actions').hidden = !v.supported;
   }
+
+  /* ------------------------- Pemutar, gelombang & potong ------------------------- */
+  const Player = (function () {
+    const au = new Audio(); au.preload = 'metadata';
+    const E = {}; let id = null, cv = null, url = '', V = null, tok = 0, dur = 0, peaks = null, buf = null, raf = 0, ac = null, an = null, spec = null, lv = new Array(28).fill(0), col = null, drag = null, ready = false, wasDec = false;
+    const MIN = 0.2, DEC_MAX = 150 * 1024 * 1024;
+    const q = (k, sel) => { E[k] = $(sel); return E[k]; };
+    const fmtT = (t) => { if (!isFinite(t) || t < 0) t = 0; t = Math.round(t * 10) / 10; const m = Math.floor(t / 60), sec = t - m * 60; return m + ':' + (sec < 10 ? '0' : '') + sec.toFixed(1); };
+    const parseT = (str) => { str = String(str).trim().replace(',', '.'); if (!str) return NaN; const parts = str.split(':'); if (parts.length > 3) return NaN; let t = 0; for (const x of parts) { if (!/^\d+(\.\d+)?$/.test(x.trim())) return NaN; t = t * 60 + parseFloat(x); } return t; };
+    const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+    const active = () => !!(V && V.trim && dur && (V.trim.s > 0.05 || V.trim.e < dur - 0.05));
+    const sel = () => (V && V.trim ? V.trim : { s: 0, e: dur });
+
+    function colors() { const cs = getComputedStyle(document.documentElement); col = { acc: cs.getPropertyValue('--accent').trim() || '#444', mute: cs.getPropertyValue('--fg-3').trim() || '#888', fg: cs.getPropertyValue('--fg').trim() || '#111' }; }
+
+    /* -- Gambar gelombang -- */
+    function draw() {
+      if (!cv) return; const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+      const c = cv.getContext('2d'); if (!col) colors(); c.clearRect(0, 0, cv.width, cv.height);
+      const bw = 2 * dpr, gap = 1 * dpr, n = Math.max(1, Math.floor(cv.width / (bw + gap))), mid = cv.height / 2, S = sel(), t = au.currentTime || 0, d = dur || 1;
+      for (let i = 0; i < n; i++) {
+        let a;
+        if (peaks) { const p0 = Math.floor(i / n * peaks.length), p1 = Math.max(p0 + 1, Math.floor((i + 1) / n * peaks.length)); a = 0; for (let k = p0; k < p1 && k < peaks.length; k++) if (peaks[k] > a) a = peaks[k]; a = Math.pow(a, .85); }
+        else a = .07 + .03 * Math.sin(i * .9);
+        const bh = Math.max(dpr * 2, a * cv.height * .9), x = i * (bw + gap), tm = (i + .5) / n * d, inSel = tm >= S.s && tm <= S.e;
+        c.globalAlpha = !peaks ? .25 : !inSel ? .22 : tm <= t ? 1 : .5; c.fillStyle = !peaks ? col.mute : !inSel ? col.mute : tm <= t ? col.acc : col.mute;
+        c.fillRect(x, mid - bh / 2, bw, bh);
+      }
+      c.globalAlpha = 1;
+    }
+    function drawSpec() {
+      const s = E.spec; if (!s) return; const c = s.getContext('2d'), w = s.width, h = s.height; c.clearRect(0, 0, w, h); if (!col) colors();
+      const n = lv.length, bw = w / n; c.fillStyle = col.acc;
+      for (let i = 0; i < n; i++) { const bh = Math.max(2, lv[i] * h); c.globalAlpha = .35 + lv[i] * .65; c.fillRect(i * bw + 1, (h - bh) / 2, Math.max(1, bw - 2), bh); }
+      c.globalAlpha = 1;
+    }
+    function place() {
+      if (!dur) { E.hs.style.left = '0%'; E.he.style.left = '100%'; E.ph.style.left = '0%'; return; }
+      const S = sel(); E.hs.style.left = (S.s / dur * 100) + '%'; E.he.style.left = (S.e / dur * 100) + '%'; E.ph.style.left = (clamp(au.currentTime || 0, 0, dur) / dur * 100) + '%';
+      E.hs.setAttribute('aria-valuemin', '0'); E.hs.setAttribute('aria-valuemax', String(dur)); E.hs.setAttribute('aria-valuenow', String(S.s)); E.hs.setAttribute('aria-valuetext', fmtT(S.s));
+      E.he.setAttribute('aria-valuemin', '0'); E.he.setAttribute('aria-valuemax', String(dur)); E.he.setAttribute('aria-valuenow', String(S.e)); E.he.setAttribute('aria-valuetext', fmtT(S.e));
+      E.wave.setAttribute('aria-valuemax', String(dur)); E.wave.setAttribute('aria-valuenow', String(au.currentTime || 0)); E.wave.setAttribute('aria-valuetext', fmtT(au.currentTime || 0));
+    }
+    function fields() {
+      const S = sel(); if (document.activeElement !== E.ts) E.ts.value = fmtT(S.s); if (document.activeElement !== E.te) E.te.value = fmtT(S.e);
+      E.len.textContent = fmtT(S.e - S.s); E.time.textContent = fmtT(au.currentTime || 0) + ' / ' + fmtT(dur);
+    }
+    function note() {
+      const out = E.out, ff = E.ff, fmt = V && V.fmt, on = active(), S = sel();
+      out.hidden = !on; ff.hidden = !(on && fmt && fmt !== 'mp3');
+      if (!V) { E.note.textContent = ''; return; }
+      if (!on) { E.note.textContent = 'Seret penanda di tepi gelombang untuk memotong bagian awal dan akhir lagu. Klik gelombang untuk pindah posisi putar.'; return; }
+      const span = fmtT(S.s) + ' – ' + fmtT(S.e) + ' (' + fmtT(S.e - S.s) + ')';
+      if (fmt === 'mp3') E.note.textContent = 'Potongan ' + span + ' ikut tersimpan saat menekan “Simpan file ini”. Suara dipotong per frame MP3 (±26 ms) tanpa encode ulang, jadi kualitasnya tetap.';
+      else E.note.textContent = 'Potongan ' + span + '. Format ' + (FMT[fmt] ? FMT[fmt][0] : 'ini') + ' belum bisa dipotong tanpa encode ulang di browser: pakai perintah FFmpeg di bawah, atau simpan potongan sebagai WAV.';
+      if (!ff.hidden) { const base = A.ffmpegCmd(V.name, outName(V), V.tags); E.cmd.textContent = base.replace(/^ffmpeg -i /, 'ffmpeg -ss ' + S.s.toFixed(2) + ' -to ' + S.e.toFixed(2) + ' -i '); }
+    }
+    function ui() { place(); fields(); note(); draw(); }
+
+    function setTrim(s, e, fromUser) {
+      if (!V || !dur) return; s = clamp(s, 0, dur); e = clamp(e, 0, dur); if (e - s < MIN) { if (s + MIN <= dur) e = s + MIN; else { e = dur; s = Math.max(0, dur - MIN); } }
+      V.trim = { s: Math.round(s * 100) / 100, e: Math.round(e * 100) / 100 };
+      if (fromUser) { V.dirty = true; if (V.status === 'done') V.status = 'ready'; renderList(); }
+      ui();
+    }
+    const timeAt = (clientX) => { const r = E.wave.getBoundingClientRect(); return clamp((clientX - r.left) / Math.max(1, r.width), 0, 1) * dur; };
+    const snap = (t) => Math.round(t * 10) / 10;
+
+    /* -- Putar -- */
+    function loop() { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
+    function tick() {
+      const playing = !au.paused && !au.ended;
+      if (playing && active() && E.only.checked) { const S = sel(); if (au.currentTime >= S.e - 0.01) { au.pause(); au.currentTime = S.s; setPlayIcon(false); } else if (au.currentTime < S.s - 0.08) au.currentTime = S.s; }
+      if (an && playing) { an.getByteFrequencyData(spec); const bins = spec.length, n = lv.length; for (let i = 0; i < n; i++) { const a = Math.floor(Math.pow(i / n, 1.7) * bins * .75), b = Math.max(a + 1, Math.floor(Math.pow((i + 1) / n, 1.7) * bins * .75)); let m = 0; for (let k = a; k < b; k++) if (spec[k] > m) m = spec[k]; lv[i] = Math.max(m / 255, lv[i] * .82); } }
+      else if (playing) { const base = .25 + .3 * Math.random(); for (let i = 0; i < lv.length; i++) lv[i] = Math.max(base * (1 - i / lv.length), lv[i] * .85); }
+      else for (let i = 0; i < lv.length; i++) lv[i] *= .8;
+      place(); fields(); draw(); drawSpec();
+      if (playing || lv.some((x) => x > .02)) raf = requestAnimationFrame(tick);
+    }
+    function setPlayIcon(on) { E.play.innerHTML = '<svg class="i"><use href="#i-' + (on ? 'pause' : 'play') + '"/></svg>'; E.play.setAttribute('aria-label', on ? 'Jeda' : 'Putar'); }
+    function audioGraph() {
+      if (ac) return; try {
+        ac = new (window.AudioContext || window.webkitAudioContext)(); const src = ac.createMediaElementSource(au); an = ac.createAnalyser(); an.fftSize = 256; an.smoothingTimeConstant = .6; spec = new Uint8Array(an.frequencyBinCount); src.connect(an); an.connect(ac.destination);
+      } catch (e) { an = null; }
+    }
+    async function toggle() {
+      if (!V || !ready) return;
+      if (!au.paused) { au.pause(); return; }
+      const S = sel(), onlySel = active() && E.only.checked;
+      if (onlySel && (au.currentTime < S.s || au.currentTime >= S.e - 0.05)) au.currentTime = S.s; else if (dur && au.currentTime >= dur - 0.05) au.currentTime = 0;
+      audioGraph(); try { if (ac && ac.state === 'suspended') await ac.resume(); await au.play(); } catch (e) { toast('Tidak bisa memutar', 'Browser tidak bisa memutar file ini.', 'error'); }
+    }
+    function seek(t) { if (!dur) return; au.currentTime = clamp(t, 0, dur); place(); fields(); draw(); }
+
+    /* -- Dekode untuk gelombang -- */
+    async function decode(v, my) {
+      if (!v.file || v.file.size > DEC_MAX) { if (my === tok) { E.msg.textContent = 'Gelombang tidak dibuat untuk file sebesar ini. Putar dan potong tetap bisa memakai penanda.'; } return; }
+      E.msg.textContent = 'Membuat gelombang suara…';
+      try {
+        const ab = await v.file.arrayBuffer(); const ctx = new (window.AudioContext || window.webkitAudioContext)(); let b;
+        try { b = await ctx.decodeAudioData(ab); } finally { try { ctx.close(); } catch (e) { /* ignore */ } }
+        const N = 2400, ch = b.numberOfChannels, len = b.length, out = new Float32Array(N), step = len / N; let mx = 0;
+        const data = []; for (let c = 0; c < ch; c++) data.push(b.getChannelData(c));
+        for (let i = 0; i < N; i++) { const a = Math.floor(i * step), z = Math.min(len, Math.max(a + 1, Math.floor((i + 1) * step))), skip = Math.max(1, Math.floor((z - a) / 64)); let m = 0; for (let c = 0; c < ch; c++) { const d = data[c]; for (let k = a; k < z; k += skip) { const x = d[k] < 0 ? -d[k] : d[k]; if (x > m) m = x; } } out[i] = m; if (m > mx) mx = m; }
+        if (mx > 0) for (let i = 0; i < N; i++) out[i] /= mx;
+        v.peaks = out; v.dur = b.duration;
+        if (my !== tok) return;
+        peaks = out; buf = b; E.msg.textContent = '';
+        const old = dur; dur = b.duration;
+        if (!v.trim) v.trim = { s: 0, e: dur }; else { if (v.trim.e >= old - 0.3) v.trim.e = dur; v.trim.e = Math.min(v.trim.e, dur); v.trim.s = Math.min(v.trim.s, Math.max(0, dur - MIN)); }
+        ui();
+      } catch (e) { if (my === tok) { peaks = null; E.msg.textContent = 'Gelombang tidak bisa dibuat untuk file ini. Putar dan potong tetap bisa memakai penanda.'; draw(); } }
+    }
+    async function getBuf() {
+      if (buf) return buf; const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      try { return await ctx.decodeAudioData(await V.file.arrayBuffer()); } finally { try { ctx.close(); } catch (e) { /* ignore */ } }
+    }
+    function wavOf(b, s, e) {
+      const sr = b.sampleRate, ch = Math.min(2, b.numberOfChannels), i0 = Math.max(0, Math.floor(s * sr)), i1 = Math.min(b.length, Math.floor(e * sr)), n = Math.max(0, i1 - i0);
+      const ab = new ArrayBuffer(44 + n * ch * 2), dv = new DataView(ab), w = (o, t) => { for (let i = 0; i < t.length; i++) dv.setUint8(o + i, t.charCodeAt(i)); };
+      w(0, 'RIFF'); dv.setUint32(4, 36 + n * ch * 2, true); w(8, 'WAVE'); w(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, ch, true); dv.setUint32(24, sr, true); dv.setUint32(28, sr * ch * 2, true); dv.setUint16(32, ch * 2, true); dv.setUint16(34, 16, true); w(36, 'data'); dv.setUint32(40, n * ch * 2, true);
+      const d = []; for (let c = 0; c < ch; c++) d.push(b.getChannelData(c)); let o = 44;
+      for (let i = 0; i < n; i++) for (let c = 0; c < ch; c++) { const x = clamp(d[c][i0 + i], -1, 1); dv.setInt16(o, x < 0 ? x * 0x8000 : x * 0x7FFF, true); o += 2; }
+      return new Blob([ab], { type: 'audio/wav' });
+    }
+    async function saveWav() {
+      if (!V || !active()) return; const btn = E.wav; btn.disabled = true;
+      try { const b = await getBuf(), S = sel(), blob = wavOf(b, S.s, S.e), a = document.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = stem(V.name) + (P.get('audioSuffix') || '') + '_potong.wav'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast('Potongan WAV siap', a.download + ' · ' + bytes(blob.size), 'success'); }
+      catch (e) { toast('Gagal membuat WAV', 'File ini tidak bisa didekode oleh browser.', 'error'); }
+      btn.disabled = false;
+    }
+
+    /* -- Sinkron dengan file terpilih -- */
+    function enable(on) { E.player.classList.toggle('idle', !on); ['play', 'ts', 'te', 'markS', 'markE', 'reset', 'vol', 'only', 'wav'].forEach((k) => { E[k].disabled = !on; }); E.hs.hidden = !on; E.he.hidden = !on; E.ph.hidden = !on; E.wave.tabIndex = on ? 0 : -1; }
+    function sync(v) {
+      if (!E.player) return;
+      if (!v) { au.pause(); id = null; V = null; tok++; peaks = null; buf = null; dur = 0; ready = false; if (url) { au.removeAttribute('src'); au.load(); URL.revokeObjectURL(url); url = ''; } enable(false); E.msg.textContent = 'Tambahkan file musik untuk melihat gelombang suara.'; setPlayIcon(false); E.out.hidden = true; E.note.textContent = ''; E.ts.value = E.te.value = '0:00.0'; E.len.textContent = '0:00.0'; E.time.textContent = '0:00.0 / 0:00.0'; lv.fill(0); drawSpec(); place(); draw(); return; }
+      if (v.id === id) { V = v; note(); return; }
+      au.pause(); id = v.id; V = v; const my = ++tok; peaks = v.peaks || null; buf = null; dur = v.dur || 0; ready = false; lv.fill(0); drawSpec();
+      if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(v.file); au.src = url; au.load(); setPlayIcon(false);
+      enable(true); E.msg.textContent = peaks ? '' : 'Membuat gelombang suara…';
+      if (dur && !v.trim) v.trim = { s: 0, e: dur };
+      ui();
+      if (!peaks) decode(v, my);
+    }
+    au.addEventListener('loadedmetadata', () => { if (!V) return; ready = true; if (!dur && isFinite(au.duration) && au.duration > 0) { dur = au.duration; V.dur = dur; if (!V.trim) V.trim = { s: 0, e: dur }; } ui(); });
+    au.addEventListener('error', () => { if (!V) return; ready = false; E.msg.textContent = 'Browser tidak bisa memutar file ini.'; });
+    au.addEventListener('play', () => { setPlayIcon(true); loop(); });
+    au.addEventListener('pause', () => { setPlayIcon(false); loop(); });
+    au.addEventListener('ended', () => { setPlayIcon(false); const S = sel(); if (active() && E.only.checked) au.currentTime = S.s; loop(); });
+    au.addEventListener('seeked', () => { if (au.paused) ui(); });
+
+    function init() {
+      q('player', '#mu-player'); if (!E.player) return; q('wave', '#mu-wave'); q('cv', '#mu-cv'); q('ph', '#mu-ph'); q('hs', '#mu-hs'); q('he', '#mu-he'); q('msg', '#mu-wmsg'); q('play', '#mu-play'); q('time', '#mu-time'); q('spec', '#mu-spec'); q('vol', '#mu-vol'); q('only', '#mu-only');
+      q('ts', '#mu-ts'); q('te', '#mu-te'); q('markS', '#mu-mark-s'); q('markE', '#mu-mark-e'); q('len', '#mu-len'); q('reset', '#mu-trim-reset'); q('note', '#mu-trim-note'); q('out', '#mu-trim-out'); q('ff', '#mu-trim-ff'); q('cmd', '#mu-trim-cmd'); q('copy', '#mu-trim-copy'); q('wav', '#mu-wav');
+      cv = E.cv; E.play.addEventListener('click', toggle);
+      E.vol.addEventListener('input', () => { au.volume = parseFloat(E.vol.value); });
+      E.only.addEventListener('change', () => { if (E.only.checked && active() && (au.currentTime < sel().s || au.currentTime > sel().e)) seek(sel().s); });
+      // klik / seret di gelombang = pindah posisi
+      E.wave.addEventListener('pointerdown', (e) => { if (!V || !dur || e.target.closest('.mu-h')) return; e.preventDefault(); drag = { k: 'seek' }; E.wave.setPointerCapture(e.pointerId); seek(timeAt(e.clientX)); E.wave.focus({ preventScroll: true }); });
+      E.wave.addEventListener('pointermove', (e) => { if (drag && drag.k === 'seek') seek(timeAt(e.clientX)); });
+      const end = (e) => { if (drag && drag.k === 'seek') { drag = null; try { E.wave.releasePointerCapture(e.pointerId); } catch (x) { /* ignore */ } } };
+      E.wave.addEventListener('pointerup', end); E.wave.addEventListener('pointercancel', end);
+      // penanda potong
+      [['s', E.hs], ['e', E.he]].forEach(([k, h]) => {
+        h.addEventListener('pointerdown', (e) => { if (!V || !dur) return; e.preventDefault(); e.stopPropagation(); drag = { k }; h.setPointerCapture(e.pointerId); h.focus({ preventScroll: true }); });
+        h.addEventListener('pointermove', (e) => { if (!drag || drag.k !== k) return; const t = snap(timeAt(e.clientX)), S = sel(); if (k === 's') setTrim(Math.min(t, S.e - MIN), S.e, true); else setTrim(S.s, Math.max(t, S.s + MIN), true); });
+        const up = (e) => { if (drag && drag.k === k) { drag = null; try { h.releasePointerCapture(e.pointerId); } catch (x) { /* ignore */ } } };
+        h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
+        h.addEventListener('keydown', (e) => { if (!V || !dur) return; const d = (e.shiftKey ? 1 : .1) * (e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : 0); if (!d) return; e.preventDefault(); e.stopPropagation(); const S = sel(); if (k === 's') setTrim(Math.min(S.s + d, S.e - MIN), S.e, true); else setTrim(S.s, Math.max(S.e + d, S.s + MIN), true); });
+      });
+      E.wave.addEventListener('keydown', (e) => {
+        if (!V || !dur) return; const k = e.key;
+        if (k === ' ' || k === 'Enter') { e.preventDefault(); toggle(); } else if (k === 'ArrowLeft') { e.preventDefault(); seek((au.currentTime || 0) - (e.shiftKey ? 15 : 5)); } else if (k === 'ArrowRight') { e.preventDefault(); seek((au.currentTime || 0) + (e.shiftKey ? 15 : 5)); }
+      });
+      // kolom waktu
+      const commit = (which) => () => { if (!V || !dur) return; const el = which === 's' ? E.ts : E.te, t = parseT(el.value), S = sel(); if (!isFinite(t)) { fields(); return; } if (which === 's') setTrim(Math.min(t, S.e - MIN), S.e, true); else setTrim(S.s, Math.max(t, S.s + MIN), true); fields(); };
+      [['s', E.ts], ['e', E.te]].forEach(([k, el]) => { el.addEventListener('change', commit(k)); el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); commit(k)(); el.blur(); } }); });
+      E.markS.addEventListener('click', () => { if (!V || !dur) return; const S = sel(); setTrim(Math.min(snap(au.currentTime || 0), S.e - MIN), S.e, true); });
+      E.markE.addEventListener('click', () => { if (!V || !dur) return; const S = sel(), t = snap(au.currentTime || 0); setTrim(S.s, Math.max(t > S.s + MIN ? t : dur, S.s + MIN), true); });
+      E.reset.addEventListener('click', () => { if (!V || !dur) return; setTrim(0, dur, true); V.trim = { s: 0, e: dur }; ui(); });
+      E.wav.addEventListener('click', saveWav);
+      E.copy.addEventListener('click', () => { const t = E.cmd.textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Perintah disalin', 'Tempel di Terminal atau PowerShell.', 'success'), () => toast('Tidak bisa menyalin', 'Pilih teksnya lalu salin manual.', 'error')); });
+      if (window.ResizeObserver) new ResizeObserver(() => { draw(); }).observe(E.wave);
+      new MutationObserver(() => { colors(); draw(); drawSpec(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'data-color-mode'] });
+      document.addEventListener('visibilitychange', () => { if (document.hidden && !au.paused) au.pause(); });
+      addEventListener('hashchange', () => { if (document.documentElement.dataset.page !== 'musik' && !au.paused) au.pause(); });
+      colors(); sync(null);
+    }
+    return { init, sync, active, sel, fmtT };
+  })();
   function render() { renderList(); renderEditor(); }
 
   /* ------------------------------- Cover baru ------------------------------- */
@@ -3016,16 +3273,45 @@ html[data-page="musik"] #musik { max-width: 1120px; }
   }
 
   /* --------------------------------- Simpan --------------------------------- */
+  /* Potong MP3 per frame (tanpa encode ulang): salin tag ID3 asli + frame audio terpilih. */
+  async function mp3Trimmed(v) {
+    const t = v.trim; if (!t || !v.dur || (t.s <= 0.05 && t.e >= v.dur - 0.05)) return v.file;
+    const buf = new Uint8Array(await v.file.arrayBuffer()), n = buf.length; let tagEnd = 0;
+    if (n > 10 && buf[0] === 0x49 && buf[1] === 0x44 && buf[2] === 0x33) tagEnd = 10 + ((buf[6] & 127) << 21 | (buf[7] & 127) << 14 | (buf[8] & 127) << 7 | (buf[9] & 127)) + (buf[5] & 0x10 ? 10 : 0);
+    let end = n; if (n > 128 && buf[n - 128] === 0x54 && buf[n - 127] === 0x41 && buf[n - 126] === 0x47) end = n - 128;
+    const BR = { '3-1': [0,32,64,96,128,160,192,224,256,288,320,352,384,416,448], '3-2': [0,32,48,56,64,80,96,112,128,160,192,224,256,320,384], '3-3': [0,32,40,48,56,64,80,96,112,128,160,192,224,256,320], '2-1': [0,32,48,56,64,80,96,112,128,144,160,176,192,224,256], '2-2': [0,8,16,24,32,40,48,56,64,80,96,112,128,144,160] };
+    const SR = { 3: [44100, 48000, 32000], 2: [22050, 24000, 16000], 0: [11025, 12000, 8000] };
+    const hdr = (p) => {
+      if (p + 4 > end || buf[p] !== 0xFF || (buf[p + 1] & 0xE0) !== 0xE0) return null;
+      const ver = (buf[p + 1] >> 3) & 3, lay = 4 - ((buf[p + 1] >> 1) & 3), bi = (buf[p + 2] >> 4) & 15, si = (buf[p + 2] >> 2) & 3, pad = (buf[p + 2] >> 1) & 1;
+      if (ver === 1 || lay === 4 || bi === 0 || bi === 15 || si === 3) return null;
+      const key = ver === 3 ? '3-' + lay : '2-' + (lay === 1 ? 1 : 2), br = (BR[key] || [])[bi], sr = SR[ver][si]; if (!br) return null;
+      const len = lay === 1 ? (Math.floor(12 * br * 1000 / sr) + pad) * 4 : lay === 3 && ver !== 3 ? Math.floor(72 * br * 1000 / sr) + pad : Math.floor(144 * br * 1000 / sr) + pad;
+      const smp = lay === 1 ? 384 : lay === 3 && ver !== 3 ? 576 : 1152; return { len, dt: smp / sr };
+    };
+    const fr = []; let p = tagEnd, tm = 0;
+    while (p < end - 4) { const h = hdr(p); if (h && (p + h.len >= end || hdr(p + h.len))) { fr.push({ off: p, len: h.len, t0: tm }); tm += h.dt; p += h.len; } else p++; }
+    if (!fr.length) throw new Error('Frame MP3 tidak ditemukan untuk dipotong.');
+    const scale = tm > 0 && Math.abs(tm - v.dur) / v.dur < 0.02 ? 1 : tm / v.dur; // jaga bila durasi tampil berbeda dari hitungan frame
+    const a = t.s * scale, b = t.e * scale; let si = 0, ei = fr.length - 1;
+    for (let i = 0; i < fr.length; i++) { if (fr[i].t0 <= a) si = i; if (fr[i].t0 < b) ei = i; }
+    const first = fr[0], tagBytes = buf.subarray(first.off, first.off + Math.min(first.len, 200)), has = (s) => { for (let i = 0; i + s.length <= tagBytes.length; i++) { let ok = true; for (let k = 0; k < s.length; k++) if (tagBytes[i + k] !== s.charCodeAt(k)) { ok = false; break; } if (ok) return true; } return false; };
+    if (si === 0 && fr.length > 1 && (has('Xing') || has('Info') || has('VBRI'))) si = 1;
+    if (ei < si) ei = si;
+    const body = buf.subarray(fr[si].off, fr[ei].off + fr[ei].len);
+    return new File([buf.slice(0, tagEnd), body], v.name, { type: 'audio/mpeg' });
+  }
   async function save(v) {
     const cop = v.cover.mode === 'new' ? { image: v.cover.image } : v.cover.mode === 'remove' ? { remove: true } : { keep: true };
     v.status = 'busy'; renderList();
     try {
-      const r = await A.write(v.file, v.tags, cop, { faststart: !!P.get('autoFast') });
+      const src = v.fmt === 'mp3' ? await mp3Trimmed(v) : v.file;
+      const r = await A.write(src, v.tags, cop, { faststart: !!P.get('autoFast') });
       if (v.outUrl) URL.revokeObjectURL(v.outUrl); v.outBlob = r.blob; v.outUrl = URL.createObjectURL(r.blob); v.status = 'done'; v.dirty = false; return true;
     } catch (e) { v.status = 'err'; v.err = e.message || 'Gagal menulis tag.'; return false; }
   }
   function download(v) { const a = document.createElement('a'); a.href = v.outUrl; a.download = outName(v); document.body.appendChild(a); a.click(); a.remove(); }
-  async function saveOne() { const v = cur(); if (!v || !v.supported) return; if (v.status !== 'done' || v.dirty) { if (!(await save(v))) { render(); toast('Gagal menyimpan', v.err, 'error'); return; } } download(v); render(); toast('File siap', outName(v), 'success'); }
+  async function saveOne() { const v = cur(); if (!v || !v.supported) return; if (v.fmt !== 'mp3' && v.trim && v.dur && (v.trim.s > 0.05 || v.trim.e < v.dur - 0.05)) toast('Potongan tidak ikut disimpan', 'Hanya tag dan cover yang ditulis. Untuk memotong format ini pakai WAV atau FFmpeg di bawah pemutar.', 'info'); if (v.status !== 'done' || v.dirty) { if (!(await save(v))) { render(); toast('Gagal menyimpan', v.err, 'error'); return; } } download(v); render(); toast('File siap', outName(v), 'success'); }
   async function saveAll() {
     if (M.busy) return; M.busy = true; const list = M.files.filter((f) => f.supported); let ok = 0;
     for (const v of list) { if (v.status !== 'done' || v.dirty) await save(v); if (v.status === 'done') { ok++; setTimeout(() => download(v), (ok - 1) * 400); } renderList(); }
@@ -3061,7 +3347,7 @@ html[data-page="musik"] #musik { max-width: 1120px; }
     $('#mu-all-cover').addEventListener('click', applyCoverAll); $('#mu-all-info').addEventListener('click', applyInfoAll);
     $('#mu-clear').addEventListener('click', async () => { if (!M.files.length) return; if (P.get('confirmReset') && !(await UI.confirm({ title: 'Kosongkan daftar lagu?', message: M.files.length + ' lagu beserta perubahan yang belum disimpan akan dihapus dari daftar. File asli di perangkatmu tidak terhapus.', ok: 'Ya, kosongkan', cancel: 'Batal' }))) return; M.files.slice().forEach((f) => remove(f.id)); });
     $('#mu-ff-copy').addEventListener('click', () => { const t = $('#mu-ff-out').textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Perintah disalin', 'Tempel di Terminal atau PowerShell.', 'success'), () => toast('Tidak bisa menyalin', 'Pilih teksnya secara manual.', 'warning')); });
-    render();
+    Player.init(); render();
   }
   // Dipanggil oleh penangan drop global: kembalikan true bila sudah ditangani.
   function handleDrop(files) {
